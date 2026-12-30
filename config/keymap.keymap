@@ -35,18 +35,40 @@
     };
 
     macros {
+        // 音量アップ（高速：5回連続送信＝Windowsでは通常約10アップ）
         vol_up_fast: vol_up_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&none>;
-            label = "VOL_UP_FAST";
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp C_VOL_UP &kp C_VOL_UP &kp C_VOL_UP &kp C_VOL_UP &kp C_VOL_UP>;
         };
 
-        vol_dn_fast: new_macro {
+        // 音量ダウン（高速：5回連続送信＝Windowsでは通常約10ダウン）
+        vol_dn_fast: vol_dn_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&none>;
-            label = "NEW_MACRO";
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp C_VOL_DN &kp C_VOL_DN &kp C_VOL_DN &kp C_VOL_DN &kp C_VOL_DN>;
+        };
+
+        // 輝度アップ（高速：5回連続送信）
+        bri_up_fast: bri_up_fast {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp C_BRI_UP &kp C_BRI_UP &kp C_BRI_UP &kp C_BRI_UP &kp C_BRI_UP>;
+        };
+
+        // 輝度ダウン（高速：5回連続送信）
+        bri_dn_fast: bri_dn_fast {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp C_BRI_DN &kp C_BRI_DN &kp C_BRI_DN &kp C_BRI_DN &kp C_BRI_DN>;
         };
     };
 
