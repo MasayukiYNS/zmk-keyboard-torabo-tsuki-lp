@@ -32,6 +32,15 @@
             #binding-cells = <0>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
+        // 長押し（第1引数）：押している間だけ一時的に layer_3（&mo 3）
+        // 単押し（第2引数）：layer_4 へ切り替え（&to 4）
+        mo3_or_to4: mo3_or_to4 {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&to>;
+        };
     };
 
     macros {
@@ -81,11 +90,11 @@
 
         layer_0 {
             bindings = <
-&trans  &trans          &trans    &trans    &trans  &trans                                                           &trans  &trans  &trans  &trans     &trans      &trans
-&trans  &kp ESC         &kp Q     &kp L     &kp U   &kp BACKSPACE                                                    &kp F   &kp W   &kp R   &kp Y      &lt 5 P     &trans
-&trans  &kp TAB         &kp E     &kp I     &kp A   &kp O          &trans                     &trans                 &kp K   &kp T   &kp N   &kp S      &lt 6 H     &trans
-&trans  &kp LEFT_SHIFT  &kp Z     &kp X     &kp C   &kp V          &kp SPACE                  &kp RET                &kp G   &kp D   &kp M   &kp J      &kp B       &trans
-&trans  &kp LCTRL       &kp LGUI  &kp LALT  &to 4   &to 1          &mt LEFT_SHIFT LANGUAGE_1  &mt RSHIFT LANGUAGE_2  &to 2   &trans  &trans  &kp COMMA  &kp PERIOD  &trans
+&trans  &trans          &trans    &trans    &trans            &trans                                                           &trans  &trans  &trans  &trans     &trans      &trans
+&trans  &kp ESC         &kp Q     &kp L     &kp U             &kp BACKSPACE                                                    &kp F   &kp W   &kp R   &kp Y      &lt 5 P     &trans
+&trans  &kp TAB         &kp E     &kp I     &kp A             &kp O          &trans                     &trans                 &kp K   &kp T   &kp N   &kp S      &lt 6 H     &trans
+&trans  &kp LEFT_SHIFT  &kp Z     &kp X     &kp C             &kp V          &kp SPACE                  &kp RET                &kp G   &kp D   &kp M   &kp J      &kp B       &trans
+&trans  &kp LCTRL       &kp LGUI  &kp LALT  &mo3_or_to4 3 4   &to 1          &mt LEFT_SHIFT LANGUAGE_1  &mt RSHIFT LANGUAGE_2  &to 2   &trans  &trans  &kp COMMA  &kp PERIOD  &trans
             >;
         };
 
