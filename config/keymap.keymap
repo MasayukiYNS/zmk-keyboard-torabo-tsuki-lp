@@ -172,13 +172,13 @@
 
     scroller {
         layers = <5>;
-        input-processors = <&zip_xy_to_scroll_mapper>;
+        input-processors = <&zip_xy_to_scroll_mapper &zip_xy_scaler 1 4>;
     };
 
     // layer_6：3倍速のスクロール（&mo 6 を押している間だけ）
 
     scroller_fast {
         layers = <6>;
-        input-processors = <&zip_xy_to_scroll_mapper &zip_xy_scaler 3 1>;
+        input-processors = <&zip_xy_to_scroll_mapper &zip_xy_scaler 4 1>;
     };
 };
