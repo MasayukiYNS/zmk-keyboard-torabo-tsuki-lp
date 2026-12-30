@@ -167,7 +167,7 @@
 
 #endif
 
-&trackball_listener {
+&pointing_device {
     // layer_5：通常のスクロール
 
     scroller {
