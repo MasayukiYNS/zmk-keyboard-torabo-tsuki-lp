@@ -167,7 +167,7 @@
 
 #endif
 
-&pointing_device {
+&pointing_listener {
     // layer_5：通常のスクロール
 
     scroller {
