@@ -79,7 +79,7 @@
         layer_4 {
             bindings = <
 &trans  &trans            &trans        &trans        &trans     &trans                                &trans           &trans     &trans            &trans     &trans  &trans
-&trans  &to 0             &trans        &trans        &trans     &trans                                &trans           &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
+&trans  &to 0             &trans        &trans        &trans     &trans                                &kp LC(R)        &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
 &trans  &trans            &kp LC(Y)     &trans        &kp LC(A)  &trans          &trans     &trans     &trans           &mkp LCLK  &mkp MCLK         &mkp RCLK  &trans  &trans
 &trans  &kp LEFT_SHIFT    &kp LC(Z)     &kp LC(X)     &kp LC(C)  &kp LC(V)       &trans     &trans     &trans           &kp W      &kp F4            &kp T      &trans  &trans
 &trans  &kp LEFT_CONTROL  &kp LEFT_WIN  &kp LEFT_ALT  &trans     &kp LEFT_SHIFT  &kp LCTRL  &kp RCTRL  &kp RIGHT_SHIFT  &trans     &trans            &trans     &trans  &trans
