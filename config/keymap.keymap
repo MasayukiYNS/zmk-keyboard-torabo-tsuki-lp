@@ -36,6 +36,7 @@
 
     macros {
         // 音量アップ（高速：5回連続送信＝Windowsでは通常約10アップ）
+
         vol_up_fast: vol_up_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -45,6 +46,7 @@
         };
 
         // 音量ダウン（高速：5回連続送信＝Windowsでは通常約10ダウン）
+
         vol_dn_fast: vol_dn_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -54,6 +56,7 @@
         };
 
         // 輝度アップ（高速：5回連続送信）
+
         bri_up_fast: bri_up_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -63,6 +66,7 @@
         };
 
         // 輝度ダウン（高速：5回連続送信）
+
         bri_dn_fast: bri_dn_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -137,11 +141,11 @@
 
         layer_6 {
             bindings = <
-&trans  &trans  &trans  &trans         &trans             &trans                      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &kp C_BRI_UP   &kp C_VOL_UP       &kp C_MUTE                  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &kp C_BRI_DEC  &kp C_VOLUME_DOWN  &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans         &trans             &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans         &trans             &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans        &trans        &trans                      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &bri_up_fast  &vol_up_fast  &kp C_MUTE                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &bri_dn_fast  &vol_dn_fast  &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans        &trans        &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans        &trans        &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
