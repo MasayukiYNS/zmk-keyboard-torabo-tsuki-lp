@@ -37,8 +37,9 @@
             compatible = "zmk,behavior-mod-morph";
             label = "CUSTOM_BS_DEL";
             #binding-cells = <0>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
             bindings = <&kp BACKSPACE>, <&kp DELETE>;
+            mods = <(MOD_LSFT|MOD_RSFT|MOD_LALT|MOD_RALT)>;
+            keep-mods = <(MOD_LALT|MOD_RALT)>;
         };
 
         // 長押し（第1引数）：押している間だけ一時的に layer_3（&mo 3）
@@ -50,15 +51,6 @@
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             bindings = <&mo>, <&to>;
-        };
-
-        custom_alt_del: custom_alt_del {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp BACKSPACE>, <&kp DELETE>;
-
-            mods = <(MOD_LSFT|MOD_RSFT|MOD_LALT|MOD_RALT)>;
-            keep-mods = <(MOD_LALT|MOD_RALT)>;
         };
     };
 
