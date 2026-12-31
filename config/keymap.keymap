@@ -1,11 +1,12 @@
 #include <input/processors.dtsi>
+
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 10
+
+#include <dt-bindings/zmk/input_transform.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 10
 #include <dt-bindings/zmk/pointing.h>
-#include <dt-bindings/zmk/input_transform.h>
 
 // #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 // #include <behaviors/hires_dial.dtsi>
@@ -24,6 +25,11 @@
             bindings = <&to 3>;
             key-positions = <56 60>;
         };
+
+        to_4 {
+            bindings = <&to 4>;
+            key-positions = <60 59>;
+        };
     };
 
     behaviors {
@@ -37,6 +43,7 @@
 
         // 長押し（第1引数）：押している間だけ一時的に layer_3（&mo 3）
         // 単押し（第2引数）：layer_4 へ切り替え（&to 4）
+
         mo3_or_to4: mo3_or_to4 {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -44,11 +51,12 @@
             tapping-term-ms = <200>;
             bindings = <&mo>, <&to>;
         };
-        
+
         custom_alt_del: custom_alt_del {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp BACKSPACE>, <&kp DELETE>;
+
             mods = <(MOD_LSFT|MOD_RSFT|MOD_LALT|MOD_RALT)>;
             keep-mods = <(MOD_LALT|MOD_RALT)>;
         };
@@ -56,6 +64,7 @@
 
     macros {
         // 音量アップ（高速：5回連続送信＝Windowsでは通常約10アップ）
+
         vol_up_fast: vol_up_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -65,6 +74,7 @@
         };
 
         // 音量ダウン（高速：5回連続送信＝Windowsでは通常約10ダウン）
+
         vol_dn_fast: vol_dn_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -74,6 +84,7 @@
         };
 
         // 輝度アップ（高速：5回連続送信）
+
         bri_up_fast: bri_up_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -83,6 +94,7 @@
         };
 
         // 輝度ダウン（高速：5回連続送信）
+
         bri_dn_fast: bri_dn_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -92,6 +104,7 @@
         };
 
         // 上へ高速スクロール（5回分）
+
         scrl_up_fast: scrl_up_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -101,6 +114,7 @@
         };
 
         // 下へ高速スクロール（5回分）
+
         scrl_dn_fast: scrl_dn_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -110,6 +124,7 @@
         };
 
         // 左へ高速スクロール（5回分）
+
         scrl_lt_fast: scrl_lt_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -119,6 +134,7 @@
         };
 
         // 右へ高速スクロール（5回分）
+
         scrl_rt_fast: scrl_rt_fast {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -173,11 +189,11 @@
 
         layer_4 {
             bindings = <
-&trans  &trans            &trans     &trans        &trans     &trans                                &trans     &trans     &trans            &trans     &trans  &trans
-&trans  &to 0             &trans     &trans        &trans     &trans                                &kp LC(R)  &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
-&trans  &trans            &kp LC(Y)  &trans        &kp LC(A)  &trans          &trans     &trans     &trans     &mkp LCLK  &mkp MCLK         &mkp RCLK  &mo 6   &trans
-&trans  &kp LEFT_SHIFT    &kp LC(Z)  &kp LC(X)     &kp LC(C)  &kp LC(V)       &trans     &trans     &trans     &kp W      &kp F4            &kp T      &trans  &trans
-&trans  &kp LEFT_CONTROL  &kp LGUI   &kp LEFT_ALT  &trans     &kp LEFT_SHIFT  &kp LCTRL  &kp RCTRL  &kp RSHIFT &trans     &trans            &trans     &trans  &trans
+&trans  &trans            &trans     &trans        &trans     &trans                                &trans      &trans     &trans            &trans     &trans  &trans
+&trans  &to 0             &trans     &trans        &trans     &trans                                &kp LC(R)   &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
+&trans  &trans            &kp LC(Y)  &trans        &kp LC(A)  &trans          &trans     &trans     &trans      &mkp LCLK  &mkp MCLK         &mkp RCLK  &mo 6   &trans
+&trans  &kp LEFT_SHIFT    &kp LC(Z)  &kp LC(X)     &kp LC(C)  &kp LC(V)       &trans     &trans     &trans      &kp W      &kp F4            &kp T      &trans  &trans
+&trans  &kp LEFT_CONTROL  &kp LGUI   &kp LEFT_ALT  &trans     &kp LEFT_SHIFT  &kp LCTRL  &kp RCTRL  &kp RSHIFT  &trans     &trans            &trans     &trans  &trans
             >;
         };
 
@@ -213,6 +229,7 @@
 
 &{/keymap/layer_3} {
     /* Quarter-speed Radial Controller motion: output/input = 1/4. */
+
     sensor-bindings = <&hires_dial_radial_controller 4 1>;
 };
 
@@ -220,12 +237,14 @@
 
 &pointing_listener {
     // layer_5：通常スクロール（上下左右反転＋1/4倍）
+
     scroller {
         layers = <5>;
         input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT) &zip_xy_scaler 1 4>;
     };
 
     // layer_6：高速スクロール（上下左右反転＋4倍）
+
     scroller_fast {
         layers = <6>;
         input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT) &zip_xy_scaler 4 1>;
