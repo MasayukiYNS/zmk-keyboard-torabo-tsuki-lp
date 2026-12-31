@@ -184,7 +184,7 @@
 &trans  &trans     &trans     &trans    &trans         &custom_bs_del                         &kp LC(R)  &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
 &trans  &trans     &kp LC(Y)  &trans    &kp LC(A)      &trans          &trans     &trans      &trans     &mkp LCLK  &mkp MCLK         &mkp RCLK  &mo 6   &trans
 &trans  &trans     &kp LC(Z)  &kp LC(X) &kp LC(C)      &kp LC(V)       &trans     &trans      &trans     &kp W      &kp F4            &kp T      &trans  &trans
-&trans  &trans     &kp LGUI   &kp LALT  &mo_or_to 4 0  &kp LCTRL       &kp LSHFT  &kp RSHFT   &kp RCTRL  &trans     &trans            &trans     &trans  &trans
+&trans  &trans     &kp LGUI   &kp LALT  &mo_or_to 4 0  &trans          &kp LSHFT  &kp RSHFT   &trans     &trans     &trans            &trans     &trans  &trans
             >;
         };
 
@@ -195,7 +195,7 @@
 &none  &trans     &none      &none     &none      &custom_bs_del                         &kp PAGE_UP    &kp HOME        &kp UP_ARROW    &kp END          &none  &none
 &none  &trans     &kp LC(Y)  &none     &kp LC(A)  &none           &none      &none       &kp PAGE_DOWN  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &none  &none
 &none  &trans     &kp LC(Z)  &kp LC(X) &kp LC(C)  &kp LC(V)       &trans     &trans      &none          &mkp LCLK       &none           &mkp RCLK        &none  &none
-&none  &trans     &kp LGUI   &kp LALT  &to 0      &kp LCTRL       &kp LSHFT  &kp RSHFT   &kp RCTRL      &none           &none           &none            &none  &none
+&none  &trans     &kp LGUI   &kp LALT  &to 0      &trans          &kp LSHFT  &kp RSHFT   &trans         &none           &none           &none            &none  &none
             >;
         };
 
