@@ -38,6 +38,7 @@
             label = "CUSTOM_BS_DEL";
             #binding-cells = <0>;
             bindings = <&kp BACKSPACE>, <&kp DELETE>;
+
             mods = <(MOD_LSFT|MOD_RSFT|MOD_LALT|MOD_RALT)>;
             keep-mods = <(MOD_LALT|MOD_RALT)>;
         };
@@ -141,51 +142,51 @@
 
         layer_0 {
             bindings = <
-&trans  &trans          &trans    &trans    &trans           &trans                                                           &trans  &trans  &trans  &trans     &trans      &trans
-&trans  &kp ESC         &kp Q     &kp L     &kp U            &kp BACKSPACE                                                    &kp F   &kp W   &kp R   &kp Y      &lt 5 P     &trans
-&trans  &kp TAB         &kp E     &kp I     &kp A            &kp O          &trans                     &trans                 &kp K   &kp T   &kp N   &kp S      &lt 6 H     &trans
-&trans  &kp LEFT_SHIFT  &kp Z     &kp X     &kp C            &kp V          &kp SPACE                  &kp RET                &kp G   &kp D   &kp M   &kp J      &kp B       &trans
-&trans  &kp LCTRL       &kp LGUI  &kp LALT  &mo3_or_to4 3 4  &to 1          &mt LEFT_SHIFT LANGUAGE_1  &mt RSHIFT LANGUAGE_2  &to 2   &trans  &trans  &kp COMMA  &kp PERIOD  &trans
+&trans  &trans          &trans    &trans    &trans           &trans                                                            &trans  &trans  &trans  &trans     &trans      &trans
+&trans  &kp ESC         &kp Q     &kp L     &kp U            &custom_bs_del                                                    &kp F   &kp W   &kp R   &kp Y      &lt 5 P     &trans
+&trans  &kp TAB         &kp E     &kp I     &kp A            &kp O           &trans                     &trans                 &kp K   &kp T   &kp N   &kp S      &lt 6 H     &trans
+&trans  &kp LEFT_SHIFT  &kp Z     &kp X     &kp C            &kp V           &kp SPACE                  &kp RET                &kp G   &kp D   &kp M   &kp J      &kp B       &trans
+&trans  &kp LCTRL       &kp LGUI  &kp LALT  &mo3_or_to4 3 4  &to 1           &mt LEFT_SHIFT LANGUAGE_1  &mt RSHIFT LANGUAGE_2  &to 2   &trans  &trans  &kp COMMA  &kp PERIOD  &trans
             >;
         };
 
         layer_1 {
             bindings = <
-&none  &none             &none   &none      &none   &none                                 &none         &none                 &none                  &none              &none             &none
-&none  &to 0             &kp N7  &kp N8     &kp N9  &kp BSPC                              &kp CARET     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES  &kp SQT           &none
-&none  &kp TAB           &kp N4  &kp N5     &kp N6  &kp PLUS   &none           &none      &kp ASTERISK  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LESS_THAN      &kp GREATER_THAN  &none
-&none  &kp LEFT_SHIFT    &kp N1  &kp N2     &kp N3  &kp MINUS  &kp SPACE       &kp ENTER  &kp SLASH     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp PERCENT        &kp AMPERSAND     &none
-&none  &kp LEFT_CONTROL  &kp N0  &kp EQUAL  &none   &none      &kp LANGUAGE_1  &none      &to 2         &none                 &none                  &none              &none             &none
+&none  &none             &none   &none      &none   &none                                                                  &none         &none                 &none                  &none              &none             &none
+&none  &to 0             &kp N7  &kp N8     &kp N9  &custom_bs_del                                                         &kp CARET     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES  &kp SQT           &none
+&none  &kp TAB           &kp N4  &kp N5     &kp N6  &kp PLUS        &none                      &none                       &kp ASTERISK  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LESS_THAN      &kp GREATER_THAN  &none
+&none  &kp LEFT_SHIFT    &kp N1  &kp N2     &kp N3  &kp MINUS       &kp SPACE                  &kp ENTER                   &kp SLASH     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp PERCENT        &kp AMPERSAND     &none
+&none  &kp LEFT_CONTROL  &kp N0  &kp EQUAL  &none   &to 1           &mt LEFT_SHIFT LANGUAGE_1  &mt RIGHT_SHIFT LANGUAGE_2  &to 2         &none                 &none                  &none              &none             &none
             >;
         };
 
         layer_2 {
             bindings = <
-&none  &none             &none    &none         &none   &none                           &none         &none            &none                 &none          &none             &none
-&none  &to 1             &kp F7   &kp F8        &kp F9  &kp BSPC                        &kp CARET     &kp EXCLAMATION  &kp QUESTION          &kp PIPE       &kp UNDERSCORE    &none
-&none  &kp TAB           &kp F4   &kp F5        &kp F6  &none     &none      &none      &kp ASTERISK  &kp HASH         &kp DOLLAR            &kp LESS_THAN  &kp GREATER_THAN  &none
-&none  &kp LEFT_SHIFT    &kp F1   &kp F2        &kp F3  &none     &kp SPACE  &kp ENTER  &kp SLASH     &kp SLASH        &kp NON_US_BACKSLASH  &kp AT_SIGN    &kp TILDE         &none
-&none  &kp LEFT_CONTROL  &kp F10  &kp LEFT_ALT  &none   &to 1     &none      &none      &to 2         &none            &none                 &none          &none             &none
+&none  &none             &none    &none         &none   &none                                                                  &none         &none            &none                 &none          &none             &none
+&none  &to 1             &kp F7   &kp F8        &kp F9  &custom_bs_del                                                         &kp CARET     &kp EXCLAMATION  &kp QUESTION          &kp PIPE       &kp UNDERSCORE    &none
+&none  &kp TAB           &kp F4   &kp F5        &kp F6  &none           &none                      &none                       &kp ASTERISK  &kp HASH         &kp DOLLAR            &kp LESS_THAN  &kp GREATER_THAN  &none
+&none  &kp LEFT_SHIFT    &kp F1   &kp F2        &kp F3  &none           &kp SPACE                  &kp ENTER                   &kp SLASH     &kp SLASH        &kp NON_US_BACKSLASH  &kp AT_SIGN    &kp TILDE         &none
+&none  &kp LEFT_CONTROL  &kp F10  &kp LEFT_ALT  &none   &to 1           &mt LEFT_SHIFT LANGUAGE_1  &mt RIGHT_SHIFT LANGUAGE_2  &to 2         &none            &none                 &none          &none             &none
             >;
         };
 
         layer_3 {
             bindings = <
-&none  &none           &none      &none         &none      &none                         &none          &none           &none           &none            &none  &none
-&none  &to 0           &none      &none         &none      &custom_bs_del                &kp PAGE_UP    &kp HOME        &kp UP_ARROW    &kp END          &none  &none
-&none  &none           &kp LC(Y)  &none         &kp LC(A)  &none           &none  &none  &kp PAGE_DOWN  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &none  &none
-&none  &kp LEFT_SHIFT  &kp LC(Z)  &kp LC(X)     &kp LC(C)  &kp LC(V)       &none  &none  &none          &mkp LCLK       &none           &mkp RCLK        &none  &none
-&none  &kp LCTRL       &kp LGUI   &kp LEFT_ALT  &none      &kp LEFT_SHIFT  &none  &none  &kp RSHIFT     &none           &none           &none            &none  &none
+&none  &none           &none      &none         &none      &none                                              &none              &none           &none           &none            &none  &none
+&none  &to 0           &none      &none         &none      &custom_bs_del                                     &kp PAGE_UP        &kp HOME        &kp UP_ARROW    &kp END          &none  &none
+&none  &none           &kp LC(Y)  &none         &kp LC(A)  &none             &none           &none            &kp PAGE_DOWN      &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &none  &none
+&none  &kp LEFT_SHIFT  &kp LC(Z)  &kp LC(X)     &kp LC(C)  &kp LC(V)         &none           &none            &none              &mkp LCLK       &none           &mkp RCLK        &none  &none
+&none  &kp LCTRL       &kp LGUI   &kp LEFT_ALT  &none      &kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp RIGHT_SHIFT  &kp RIGHT_CONTROL  &none           &none           &none            &none  &none
             >;
         };
 
         layer_4 {
             bindings = <
-&trans  &trans            &trans     &trans        &trans     &trans                                &trans      &trans     &trans            &trans     &trans  &trans
-&trans  &to 0             &trans     &trans        &trans     &trans                                &kp LC(R)   &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
-&trans  &trans            &kp LC(Y)  &trans        &kp LC(A)  &trans          &trans     &trans     &trans      &mkp LCLK  &mkp MCLK         &mkp RCLK  &mo 6   &trans
-&trans  &kp LEFT_SHIFT    &kp LC(Z)  &kp LC(X)     &kp LC(C)  &kp LC(V)       &trans     &trans     &trans      &kp W      &kp F4            &kp T      &trans  &trans
-&trans  &kp LEFT_CONTROL  &kp LGUI   &kp LEFT_ALT  &trans     &kp LEFT_SHIFT  &kp LCTRL  &kp RCTRL  &kp RSHIFT  &trans     &trans            &trans     &trans  &trans
+&trans  &trans            &trans     &trans        &trans     &trans                                             &trans             &trans     &trans            &trans     &trans  &trans
+&trans  &to 0             &trans     &trans        &trans     &custom_bs_del                                     &kp LC(R)          &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
+&trans  &trans            &kp LC(Y)  &trans        &kp LC(A)  &trans            &trans          &trans           &trans             &mkp LCLK  &mkp MCLK         &mkp RCLK  &mo 6   &trans
+&trans  &kp LEFT_SHIFT    &kp LC(Z)  &kp LC(X)     &kp LC(C)  &kp LC(V)         &trans          &trans           &trans             &kp W      &kp F4            &kp T      &trans  &trans
+&trans  &kp LEFT_CONTROL  &kp LGUI   &kp LEFT_ALT  &trans     &kp LEFT_CONTROL  &kp LEFT_SHIFT  &kp RIGHT_SHIFT  &kp RIGHT_CONTROL  &trans     &trans            &trans     &trans  &trans
             >;
         };
 
