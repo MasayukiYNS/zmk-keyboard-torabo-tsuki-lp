@@ -8,6 +8,29 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
+// --- JIS配列用 記号マクロ定義 ---
+#define JP_DQT    LS(N2)     // "
+#define JP_AMPS   LS(N6)     // &
+#define JP_SQT    LS(N7)     // '
+#define JP_LPAREN LS(N8)     // (
+#define JP_RPAREN LS(N9)     // )
+#define JP_EQUAL  LS(MINUS)  // =
+#define JP_CARET  EQUAL      // ^
+#define JP_TILDE  LS(EQUAL)  // ~
+#define JP_PIPE   LS(INT3)   // |
+#define JP_AT     LBKT       // @
+#define JP_GRAVE  LS(LBKT)   // `
+#define JP_LBKT   RBKT       // [
+#define JP_LBRACE LS(RBKT)   // {
+#define JP_SEMI   SEMI       // ;
+#define JP_PLUS   LS(SEMI)   // +
+#define JP_COLON  SQT        // :
+#define JP_ASTRK  LS(SQT)    // *
+#define JP_RBKT   BSLH       // ]
+#define JP_RBRACE LS(BSLH)   // }
+#define JP_BSLH   INT1       // \ (¥)
+#define JP_UNDER  LS(INT1)   // _
+
 / {
     combos {
         compatible = "zmk,combos";
@@ -106,39 +129,6 @@
             tap-ms = <10>;
             bindings = <&kp C_BRI_DN>, <&kp C_BRI_DN>, <&kp C_BRI_DN>, <&kp C_BRI_DN>, <&kp C_BRI_DN>;
         };
-
-        // --- 高速スクロール（5回分） ---
-        scrl_up_fast: scrl_up_fast {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <40>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_UP>, <&msc SCRL_UP>, <&msc SCRL_UP>, <&msc SCRL_UP>;
-        };
-
-        scrl_dn_fast: scrl_dn_fast {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <40>;
-            bindings = <&msc SCRL_DOWN>, <&msc SCRL_DOWN>, <&msc SCRL_DOWN>, <&msc SCRL_DOWN>, <&msc SCRL_DOWN>;
-        };
-
-        scrl_lt_fast: scrl_lt_fast {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <40>;
-            bindings = <&msc SCRL_LEFT>, <&msc SCRL_LEFT>, <&msc SCRL_LEFT>, <&msc SCRL_LEFT>, <&msc SCRL_LEFT>;
-        };
-
-        scrl_rt_fast: scrl_rt_fast {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <40>;
-            bindings = <&msc SCRL_RIGHT>, <&msc SCRL_RIGHT>, <&msc SCRL_RIGHT>, <&msc SCRL_RIGHT>, <&msc SCRL_RIGHT>;
-        };
     };
 
     keymap {
@@ -155,25 +145,25 @@
             >;
         };
 
-        // Layer 1: 数字（左手電卓）＆記号（57番再押しで Layer 0 へ戻る）
+        // Layer 1: 数字（左手電卓）＆記号（JIS対応・57番再押しで Layer 0 へ戻る）
         layer_1 {
             bindings = <
-&none  &none      &none   &none      &none   &none                                                     &none         &none                 &none                  &none              &none             &none
-&none  &trans     &kp N7  &kp N8     &kp N9  &custom_bs_del                                            &kp CARET     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES  &kp SQT           &none
-&none  &trans     &kp N4  &kp N5     &kp N6  &kp PLUS        &none                &none                &kp ASTERISK  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LESS_THAN      &kp GREATER_THAN  &none
-&none  &trans     &kp N1  &kp N2     &kp N3  &kp MINUS       &trans               &trans               &kp SLASH     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp PERCENT        &kp AMPERSAND     &none
-&none  &trans     &kp N0  &kp EQUAL  &trans  &to 0           &trans               &trans               &trans        &none                 &none                  &none              &none             &none
+&none  &none      &none   &none         &none   &none                                                     &none         &none          &none          &none         &none             &none
+&none  &trans     &kp N7  &kp N8        &kp N9  &custom_bs_del                                            &kp JP_CARET  &kp JP_LPAREN  &kp JP_RPAREN  &kp JP_DQT    &kp JP_SQT        &none
+&none  &trans     &kp N4  &kp N5        &kp N6  &kp JP_PLUS     &none                &none                &kp JP_ASTRK  &kp JP_LBRACE  &kp JP_RBRACE  &kp LESS_THAN &kp GREATER_THAN  &none
+&none  &trans     &kp N1  &kp N2        &kp N3  &kp MINUS       &trans               &trans               &kp SLASH     &kp JP_LBKT    &kp JP_RBKT    &kp PERCENT   &kp JP_AMPS       &none
+&none  &trans     &kp N0  &kp JP_EQUAL  &trans  &to 0           &trans               &trans               &trans        &none          &none          &none         &none             &none
             >;
         };
 
-        // Layer 2: ファンクション＆記号（60番再押しで Layer 0 へ戻る）
+        // Layer 2: ファンクション＆記号（JIS対応・60番再押しで Layer 0 へ戻る）
         layer_2 {
             bindings = <
-&none  &none      &none    &none     &none   &none                                                     &none         &none            &none                 &none          &none             &none
-&none  &trans     &kp F7   &kp F8    &kp F9  &custom_bs_del                                            &kp CARET     &kp EXCLAMATION  &kp QUESTION          &kp PIPE       &kp UNDERSCORE    &none
-&none  &trans     &kp F4   &kp F5    &kp F6  &none           &none                &none                &kp ASTERISK  &kp HASH         &kp DOLLAR            &kp LESS_THAN  &kp GREATER_THAN  &none
-&none  &trans     &kp F1   &kp F2    &kp F3  &none           &trans               &trans               &kp SLASH     &kp SLASH        &kp NON_US_BACKSLASH  &kp AT_SIGN    &kp TILDE         &none
-&none  &trans     &kp F10  &kp LALT  &trans  &trans          &trans               &trans               &to 0         &none            &none                 &none          &none             &none
+&none  &none      &none    &none     &none   &none                                                     &none         &none            &none         &none          &none             &none
+&none  &trans     &kp F7   &kp F8    &kp F9  &custom_bs_del                                            &kp JP_GRAVE  &kp EXCLAMATION  &kp QUESTION  &kp JP_PIPE    &kp JP_UNDER      &none
+&none  &trans     &kp F4   &kp F5    &kp F6  &none           &none                &none                &kp JP_COLON  &kp HASH         &kp DOLLAR    &kp LESS_THAN  &kp GREATER_THAN  &none
+&none  &trans     &kp F1   &kp F2    &kp F3  &none           &trans               &trans               &kp JP_SEMI   &kp SLASH        &kp JP_BSLH   &kp JP_AT      &kp JP_TILDE      &none
+&none  &trans     &kp F10  &kp F12   &trans  &trans          &trans               &trans               &to 0         &none            &none         &none          &none             &none
             >;
         };
 
@@ -210,14 +200,14 @@
             >;
         };
 
-        // Layer 6: 高速スクロール・音量・輝度
+        // Layer 6: 高速スクロール（5倍速）・音量・輝度
         layer_6 {
             bindings = <
-&trans  &trans  &trans  &trans        &trans        &trans                  &trans  &trans         &trans         &trans         &trans  &trans
-&trans  &trans  &trans  &bri_up_fast  &vol_up_fast  &kp C_MUTE              &trans  &trans         &scrl_up_fast  &trans         &trans  &trans
-&trans  &trans  &trans  &bri_dn_fast  &vol_dn_fast  &trans  &trans  &trans  &trans  &scrl_lt_fast  &scrl_dn_fast  &scrl_rt_fast  &trans  &trans
-&trans  &trans  &trans  &trans        &trans        &trans  &trans  &trans  &trans  &trans         &trans         &trans         &trans  &trans
-&trans  &trans  &trans  &trans        &trans        &trans  &trans  &trans  &trans  &trans         &trans         &trans         &trans  &trans
+&trans  &trans  &trans  &trans        &trans        &trans                  &trans  &trans           &trans           &trans          &trans  &trans
+&trans  &trans  &trans  &bri_up_fast  &vol_up_fast  &kp C_MUTE              &trans  &trans           &msc MOVE_Y(50)  &trans          &trans  &trans
+&trans  &trans  &trans  &bri_dn_fast  &vol_dn_fast  &trans  &trans  &trans  &trans  &msc MOVE_X(-50) &msc MOVE_Y(-50) &msc MOVE_X(50) &trans  &trans
+&trans  &trans  &trans  &trans        &trans        &trans  &trans  &trans  &trans  &trans           &trans           &trans          &trans  &trans
+&trans  &trans  &trans  &trans        &trans        &trans  &trans  &trans  &trans  &trans           &trans           &trans          &trans  &trans
             >;
         };
     };
