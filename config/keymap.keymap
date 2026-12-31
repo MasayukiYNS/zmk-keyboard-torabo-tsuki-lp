@@ -45,7 +45,7 @@
             bindings = <&mo>, <&to>;
         };
         
-        custom_bs_del: custom_bs_del {
+        custom_alt_del: custom_alt_del {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp BACKSPACE>, <&kp DELETE>;
