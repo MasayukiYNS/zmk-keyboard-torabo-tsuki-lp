@@ -20,17 +20,24 @@
             layers = <0>;
         };
 
-        // 左下(&mo3_or_to4=56) + 右親指(&to 2=60) で Layer 3 へ固定移動
-        to_3 {
-            bindings = <&to 3>;
+        // 全レイヤー共通：ESC(13) + 右親指(60) で Layer 0 へ強制帰還
+        combo_to_0 {
+            timeout-ms = <50>;
+            key-positions = <13 60>;
+            bindings = <&to 0>;
+        };
+
+        // 左下(56) + 右親指(60) で Layer 4（移動・編集）へ固定移動
+        to_4 {
+            bindings = <&to 4>;
             key-positions = <56 60>;
         };
 
-        // P(22) + H(36) で Layer 4 へ固定移動（Layer 0 限定）
-        combo_layer4 {
+        // P(22) + H(36) で Layer 3（マウス）へ固定移動（Layer 0 限定）
+        combo_layer3 {
             timeout-ms = <40>;
             key-positions = <22 36>;
-            bindings = <&to 4>;
+            bindings = <&to 3>;
             layers = <0>;
             require-prior-idle-ms = <150>;
         };
@@ -56,8 +63,8 @@
             keep-mods = <(MOD_LALT|MOD_RALT)>;
         };
 
-        // Hold：一時的に layer_3（&mo 3） / Tap：layer_4 へ固定（&to 4）
-        mo3_or_to4: mo3_or_to4 {
+        // Hold：一時的に第1引数レイヤー（&mo） / Tap：第2引数レイヤーへ固定（&to）
+        mo_or_to: mo_or_to {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
@@ -140,55 +147,55 @@
         // Layer 0: Base（大西配列）
         layer_0 {
             bindings = <
-&trans  &trans     &trans    &trans    &trans           &trans                                                    &trans  &trans  &trans  &trans     &trans      &trans
-&trans  &kp ESC    &kp Q     &kp L     &kp U            &custom_bs_del                                            &kp F   &kp W   &kp R   &kp Y      &lt 5 P     &trans
-&trans  &kp TAB    &kp E     &kp I     &kp A            &kp O           &trans               &trans               &kp K   &kp T   &kp N   &kp S      &lt 6 H     &trans
-&trans  &kp LSHFT  &kp Z     &kp X     &kp C            &kp V           &kp SPACE            &kp RET              &kp G   &kp D   &kp M   &kp J      &kp B       &trans
-&trans  &kp LCTRL  &kp LGUI  &kp LALT  &mo3_or_to4 3 4  &to 1           &mt LSHFT LANGUAGE_1 &mt RSHFT LANGUAGE_2 &to 2  &trans  &trans  &kp COMMA  &kp PERIOD  &trans
+&trans  &trans     &trans    &trans    &trans         &trans                                                    &trans  &trans  &trans  &trans     &trans      &trans
+&trans  &kp ESC    &kp Q     &kp L     &kp U          &custom_bs_del                                            &kp F   &kp W   &kp R   &kp Y      &lt 5 P     &trans
+&trans  &kp TAB    &kp E     &kp I     &kp A          &kp O           &trans               &trans               &kp K   &kp T   &kp N   &kp S      &lt 6 H     &trans
+&trans  &kp LSHFT  &kp Z     &kp X     &kp C          &kp V           &kp SPACE            &kp RET              &kp G   &kp D   &kp M   &kp J      &kp B       &trans
+&trans  &kp LCTRL  &kp LGUI  &kp LALT  &mo_or_to 4 3  &to 1           &mt LSHFT LANGUAGE_1 &mt RSHFT LANGUAGE_2 &to 2  &trans  &trans  &kp COMMA  &kp PERIOD  &trans
             >;
         };
 
-        // Layer 1: 数字（左手電卓）＆記号
+        // Layer 1: 数字（左手電卓）＆記号（57番再押しで Layer 0 へ戻る）
         layer_1 {
             bindings = <
 &none  &none      &none   &none      &none   &none                                                     &none         &none                 &none                  &none              &none             &none
-&none  &to 0      &kp N7  &kp N8     &kp N9  &custom_bs_del                                            &kp CARET     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES  &kp SQT           &none
+&none  &trans     &kp N7  &kp N8     &kp N9  &custom_bs_del                                            &kp CARET     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES  &kp SQT           &none
 &none  &trans     &kp N4  &kp N5     &kp N6  &kp PLUS        &none                &none                &kp ASTERISK  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LESS_THAN      &kp GREATER_THAN  &none
 &none  &trans     &kp N1  &kp N2     &kp N3  &kp MINUS       &trans               &trans               &kp SLASH     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp PERCENT        &kp AMPERSAND     &none
-&none  &trans     &kp N0  &kp EQUAL  &trans  &trans          &trans               &trans               &trans        &none                 &none                  &none              &none             &none
+&none  &trans     &kp N0  &kp EQUAL  &trans  &to 0           &trans               &trans               &trans        &none                 &none                  &none              &none             &none
             >;
         };
 
-        // Layer 2: ファンクション＆記号
+        // Layer 2: ファンクション＆記号（60番再押しで Layer 0 へ戻る）
         layer_2 {
             bindings = <
 &none  &none      &none    &none     &none   &none                                                     &none         &none            &none                 &none          &none             &none
-&none  &to 0      &kp F7   &kp F8    &kp F9  &custom_bs_del                                            &kp CARET     &kp EXCLAMATION  &kp QUESTION          &kp PIPE       &kp UNDERSCORE    &none
+&none  &trans     &kp F7   &kp F8    &kp F9  &custom_bs_del                                            &kp CARET     &kp EXCLAMATION  &kp QUESTION          &kp PIPE       &kp UNDERSCORE    &none
 &none  &trans     &kp F4   &kp F5    &kp F6  &none           &none                &none                &kp ASTERISK  &kp HASH         &kp DOLLAR            &kp LESS_THAN  &kp GREATER_THAN  &none
 &none  &trans     &kp F1   &kp F2    &kp F3  &none           &trans               &trans               &kp SLASH     &kp SLASH        &kp NON_US_BACKSLASH  &kp AT_SIGN    &kp TILDE         &none
-&none  &trans     &kp F10  &kp LALT  &trans  &trans          &trans               &trans               &trans        &none            &none                 &none          &none             &none
+&none  &trans     &kp F10  &kp LALT  &trans  &trans          &trans               &trans               &to 0         &none            &none                 &none          &none             &none
             >;
         };
 
-        // Layer 3: 移動・編集
+        // Layer 3: マウス・ブラウザ操作（56番：長押しで一時的に Layer 4 / 単押しで Layer 0 へ戻る）
         layer_3 {
             bindings = <
-&none  &none      &none      &none     &none      &none                                  &none          &none           &none           &none            &none  &none
-&none  &to 0      &none      &none     &none      &custom_bs_del                         &kp PAGE_UP    &kp HOME        &kp UP_ARROW    &kp END          &none  &none
-&none  &trans     &kp LC(Y)  &none     &kp LC(A)  &none           &none      &none       &kp PAGE_DOWN  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &none  &none
-&none  &trans     &kp LC(Z)  &kp LC(X) &kp LC(C)  &kp LC(V)       &trans     &trans      &none          &mkp LCLK       &none           &mkp RCLK        &none  &none
-&none  &trans     &kp LGUI   &kp LALT  &trans     &kp LCTRL       &kp LSHFT  &kp RSHFT   &kp RCTRL      &none           &none           &none            &none  &none
+&trans  &trans     &trans     &trans    &trans         &trans                                 &trans     &trans     &trans            &trans     &trans  &trans
+&trans  &trans     &trans     &trans    &trans         &custom_bs_del                         &kp LC(R)  &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
+&trans  &trans     &kp LC(Y)  &trans    &kp LC(A)      &trans          &trans     &trans      &trans     &mkp LCLK  &mkp MCLK         &mkp RCLK  &mo 6   &trans
+&trans  &trans     &kp LC(Z)  &kp LC(X) &kp LC(C)      &kp LC(V)       &trans     &trans      &trans     &kp W      &kp F4            &kp T      &trans  &trans
+&trans  &trans     &kp LGUI   &kp LALT  &mo_or_to 4 0  &kp LCTRL       &kp LSHFT  &kp RSHFT   &kp RCTRL  &trans     &trans            &trans     &trans  &trans
             >;
         };
 
-        // Layer 4: マウス・ブラウザ操作
+        // Layer 4: 移動・編集（56番で Layer 0 へ戻る）
         layer_4 {
             bindings = <
-&trans  &trans     &trans     &trans    &trans     &trans                                 &trans     &trans     &trans            &trans     &trans  &trans
-&trans  &to 0      &trans     &trans    &trans     &custom_bs_del                         &kp LC(R)  &mkp MB4   &kp LA(UP_ARROW)  &mkp MB5   &mo 5   &trans
-&trans  &trans     &kp LC(Y)  &trans    &kp LC(A)  &trans          &trans     &trans      &trans     &mkp LCLK  &mkp MCLK         &mkp RCLK  &mo 6   &trans
-&trans  &trans     &kp LC(Z)  &kp LC(X) &kp LC(C)  &kp LC(V)       &trans     &trans      &trans     &kp W      &kp F4            &kp T      &trans  &trans
-&trans  &trans     &kp LGUI   &kp LALT  &trans     &kp LCTRL       &kp LSHFT  &kp RSHFT   &kp RCTRL  &trans     &trans            &trans     &trans  &trans
+&none  &none      &none      &none     &none      &none                                  &none          &none           &none           &none            &none  &none
+&none  &trans     &none      &none     &none      &custom_bs_del                         &kp PAGE_UP    &kp HOME        &kp UP_ARROW    &kp END          &none  &none
+&none  &trans     &kp LC(Y)  &none     &kp LC(A)  &none           &none      &none       &kp PAGE_DOWN  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &none  &none
+&none  &trans     &kp LC(Z)  &kp LC(X) &kp LC(C)  &kp LC(V)       &trans     &trans      &none          &mkp LCLK       &none           &mkp RCLK        &none  &none
+&none  &trans     &kp LGUI   &kp LALT  &to 0      &kp LCTRL       &kp LSHFT  &kp RSHFT   &kp RCTRL      &none           &none           &none            &none  &none
             >;
         };
 
@@ -220,7 +227,7 @@
 &{/keymap/layer_0} { sensor-bindings = <&hires_dial_scroll 1 1>; };
 &{/keymap/layer_1} { sensor-bindings = <&hires_dial_scroll 10 1>; };
 &{/keymap/layer_2} { sensor-bindings = <&hires_dial_encoder C_VOL_UP C_VOL_DN>; };
-&{/keymap/layer_3} { sensor-bindings = <&hires_dial_radial_controller 4 1>; };
+&{/keymap/layer_4} { sensor-bindings = <&hires_dial_radial_controller 4 1>; };
 #endif
 
 &pointing_listener {
